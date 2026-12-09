@@ -1,15 +1,56 @@
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseNotFound
 from django.shortcuts import render
 
+products = {
+
+    "Mac Air 2025": {
+        "price": 2000,
+        "description": "This is macbook air 2025",
+    },
+    "Mac Pro 2025": {
+        "price": 3500,
+        "description": "This is macbook pro 2025",
+    },
+    "iPhone 16": {
+        "price": 1200,
+        "description": "This is iphone 16",
+    },
+    "iPad Air 2025": {
+        "price": 900,
+        "description": "This is ipad air 2025",
+    },
+    "Apple Watch Series 10": {
+        "price": 450,
+        "description": "This is apple watch series 10",
+    },
+    "AirPods Pro 2": {
+        "price": 250,
+        "description": "This is airpods pro 2",
+    }
+}
 
 def home(request):
-    return render(request, 'index.html', status = 200)
+
+    context = {
+        "products": products
+    }
+
+    return render(request, 'index.html', context)
 
 def about(request):
     return HttpResponse("An error happened while serving this page.", status = 404)
 
 def product(request, name):
-    return HttpResponse(f"This is {name}")
+
+    product = products.get(name)
+    if not product:
+        return HttpResponseNotFound("Proizvod koji trazite nije pronadjen")
+
+    context = {
+        "product": product,
+    }
+
+    return render(request,'product.html', context)
 
 def user(request, userid):
     return HttpResponse(f"This is user {userid}")
