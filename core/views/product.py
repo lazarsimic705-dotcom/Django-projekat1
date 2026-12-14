@@ -1,6 +1,7 @@
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseNotAllowed
 from django.shortcuts import render
 from ..models import Product
+from django.contrib.auth.decorators import login_required
 
 
 
@@ -11,11 +12,10 @@ def product(request, name):
         return HttpResponseNotFound("Proizvod koji trazite nije pronadjen")
 
     return render(request,'product.html', context={'product':product})
-
+@login_required
 def create_product(request):
     return render(request, 'product_create.html')
-
-
+@login_required
 def save_product(request):
 
     if request.method != "POST":

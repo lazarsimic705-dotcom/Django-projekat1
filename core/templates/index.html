@@ -2,10 +2,16 @@
 <div>
 
 
-    <form method="POST" action="/logout/">
-        {% csrf_token %}
-        <button type="sumbit">Logout</button>
-    </form>
+    {% if user.is_authenticated %}
+        <p>Hello {{ user.username }}</p>
+        <form method="POST" action="{% url 'logout_page' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login_page' %}">Login</a>
+    {% endif %}
+
 
     {% for product in products %}
         <div>

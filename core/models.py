@@ -8,3 +8,10 @@ class Product(models.Model):
 
     class Meta:
         db_table = 'product'
+
+
+class Categories(models.Model):
+    name = models.CharField(max_length=64, unique=True)
+
+    class Meta:
+        db_table = 'categories'
