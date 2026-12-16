@@ -18,6 +18,8 @@
             <p>{{ product.title }}</p>
             <small>{{ product.description  }}</small>
             <p>${{  product.price }}</p>
+            <img src="{{ product.image.url }}" width="250px"/>
+            <a href="{% url "product_page" name=product.title %}">Pogledaj proizvod</a>
         </div>
 
 

@@ -28,6 +28,13 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
+# http://127.0.0.1:8000/media
+MEDIA_URL = '/media/'
+
+# Putanja do racunara do media foldera
+MEDIA_ROOT = BASE_DIR / 'media'
+
+
 # Application definition
 
 INSTALLED_APPS = [
