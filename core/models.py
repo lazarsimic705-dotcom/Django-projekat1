@@ -18,6 +18,7 @@ class Product(models.Model):
     category = models.ForeignKey(Categories, on_delete=models.CASCADE, null=True)
     image = models.ImageField(upload_to="products/", null=True)
     amount = models.PositiveIntegerField(default=0)
+    discounted_price = models.DecimalField(max_digits=10, decimal_places=2, null=True)
 
     class Meta:
         db_table = 'product'
