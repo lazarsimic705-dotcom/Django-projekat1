@@ -1,3 +1,19 @@
-<h1>{{ product.title }}</h1>
-<p>${{ product.discounted_price|default:product.price }}</p>
-<p>{{ product.description }}</p>
+
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ product.title }}
+{% endblock %}
+
+
+{% block content %}
+    <h1>{{ product.title }}</h1>
+    <p>${{ product.discounted_price|default:product.price }}</p>
+    <p>{{ product.description }}</p>
+
+    {% for img in product.images.all %}
+        <img width="150px" src="{{ img.image.url }}"/>
+    {% endfor %}
+
+{% endblock %}
+

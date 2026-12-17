@@ -1,29 +1,37 @@
 
-<div>
+{% extends "layout.html" %}
 
 
-    {% if user.is_authenticated %}
-        <p>Hello {{ user.username }}</p>
-        <form method="POST" action="{% url 'logout_page' %}">
-            {% csrf_token %}
-            <button type="submit">Logout</button>
-        </form>
-    {% else %}
-        <a href="{% url 'login_page' %}">Login</a>
-    {% endif %}
+{% block title %}
+    Glavna stranica
+{% endblock %}
+
+{% block content %}
+    <div>
 
 
-    {% for product in products %}
-        <div>
-            <p>{{ product.title }}</p>
-            <small>{{ product.description }}</small>
-            <p>${{  product.discounted_price|default:product.price}}</p>
-            <img src="{{ product.image.url }}" width="250px"/>
-            <a href="{% url "product_page" name=product.title %}">Pogledaj proizvod</a>
-        </div>
+        {% if user.is_authenticated %}
+            <p>Hello {{ user.username }}</p>
+            <form method="POST" action="{% url 'logout_page' %}">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login_page' %}">Login</a>
+        {% endif %}
 
 
-    {% endfor %}
+        {% for product in products %}
+            <div>
+                <p>{{ product.title }}</p>
+                <small>{{ product.description }}</small>
+                <p>${{  product.discounted_price|default:product.price}}</p>
+                <img src="{{ product.image.url }}" width="250px"/>
+                <a href="{% url "product_page" name=product.title %}">Pogledaj proizvod</a>
+            </div>
 
-</div>
 
+        {% endfor %}
+
+    </div>
+{% endblock %}
